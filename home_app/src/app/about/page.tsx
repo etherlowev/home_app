@@ -1,4 +1,4 @@
-"use client";
+import Accordion from "./accordion";
 
 import Header from '../components/header';
 import Footer from '../components/footer';
@@ -7,20 +7,6 @@ import DocumentFile from "@/app/components/documentFile";
 import React from 'react';
 
 export default function Contacts() {
-
-  const onClickAc0 = () => {
-    let ac0 = document.getElementById('ac-0');
-    if (ac0 != null) {
-      ac0.classList.toggle(styles.isActive);
-    }
-  }
-
-  const onClickAc1 = () => {
-    let ac1 = document.getElementById('ac-1');
-    if (ac1 != null) {
-      ac1.classList.toggle(styles.isActive);
-    }
-  }
 
   return (
       <div>
@@ -61,7 +47,7 @@ export default function Contacts() {
                 </section>
 
                 <div className={`${styles.requisitesAndDocumentsMobile}`} role="tablist">
-                  <div className={`${styles.ac} ${styles.ac0}`} id="ac-0" onClick={onClickAc0}>
+                  <Accordion id="ac-0">
                     <div className={`${styles.acQ}`} role="tab">
                       <h2 className={`${styles.acQ} ${styles.title}`} tabIndex={0}>Реквизиты</h2>
                     </div>
@@ -124,8 +110,8 @@ export default function Contacts() {
                         </div>
                       </section>
                     </div>
-                  </div>
-                  <div className={`${styles.ac} ${styles.ac1}`} id="ac-1" onClick={onClickAc1}>
+                  </Accordion>
+                  <Accordion id="ac-1">
                     <div className={`${styles.acQ}`} role="tab">
                       <h2 className={`${styles.acQ} ${styles.title}`} tabIndex={0}>Уставные документы</h2>
                     </div>
@@ -153,7 +139,7 @@ export default function Contacts() {
                         </div>
                       </section>
                     </div>
-                  </div>
+                  </Accordion>
                 </div>
 
                 <div className={`${styles.pageRequisitesDesktop}`}>

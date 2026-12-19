@@ -1,5 +1,5 @@
+import Link from "next/link";
 import React, {JSX} from 'react';
-import "../globals.css"
 import styles from "./footer.module.css"
 
 const Footer: React.FC = (): JSX.Element => {
@@ -13,24 +13,24 @@ const Footer: React.FC = (): JSX.Element => {
             <h4 className={styles.footerTitle}>О компании</h4>
             <ul className={styles.footerMenu}>
               <li>
-                <a href="/about" className={styles.footerMenuItem}>
+                <Link href="/about" className={styles.footerMenuItem}>
                   Контактная информация
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="/about" className={styles.footerMenuItem}>
+                <Link href="/about" className={styles.footerMenuItem}>
                   Уставные документы
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="/about" className={styles.footerMenuItem}>
+                <Link href="/about" className={styles.footerMenuItem}>
                   Реквизиты
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="/vacancies" className={styles.footerMenuItem}>
+                <Link href="/vacancies" className={styles.footerMenuItem}>
                   Вакансии
-                </a>
+                </Link>
               </li>
             </ul>
           </div>
@@ -38,9 +38,9 @@ const Footer: React.FC = (): JSX.Element => {
             <h4 className={styles.footerTitle}>Для жильцов</h4>
             <ul className={styles.footerMenu}>
               <li>
-                <a href="/news" className={styles.footerMenuItem}>
+                <Link href="/news" className={styles.footerMenuItem}>
                   Новости
-                </a>
+                </Link>
               </li>
               <li>
                 <a href="https://lk.tsj-vatytina.stack-divo.ru" className={styles.footerMenuItem}>
@@ -48,9 +48,9 @@ const Footer: React.FC = (): JSX.Element => {
                 </a>
               </li>
               <li>
-                <a href="/elevator-service-company" className={styles.footerMenuItem}>
+                <Link href="/elevator-service-company" className={styles.footerMenuItem}>
                   Информация о компании обслуживающей лифты
-                </a>
+                </Link>
               </li>
             </ul>
           </div>
@@ -58,14 +58,14 @@ const Footer: React.FC = (): JSX.Element => {
             <h4 className={styles.footerTitle}>Документы</h4>
             <ul className={styles.footerMenu}>
               <li>
-                <a href="/privacy" className={styles.footerMenuItem}>
+                <Link href="/privacy" className={styles.footerMenuItem}>
                   Политика конфиденциальности
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="/user-agreement" className={styles.footerMenuItem}>
+                <Link href="/user-agreement" className={styles.footerMenuItem}>
                   Пользовательское соглашение
-                </a>
+                </Link>
               </li>
             </ul>
           </div>

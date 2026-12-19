@@ -1,3 +1,6 @@
+"use client";
+
+import Link from "next/link";
 import React from 'react';
 import styles from "./header.module.css"
 
@@ -32,28 +35,28 @@ function Header ({pathName}: HeaderProps ) {
       <div className={`${styles.content}`} data-ref="header-top-navbar">
         <div className={styles.uDFlex}>
           <div className={`${styles.uDFlex} ${styles.uFlexGrow}`}>
-            <a href="/" className={styles.logo} data-ref="logo">
+            <Link href="/" className={styles.logo} data-ref="logo">
               <img
                   src="/img/logo.png"
                   alt="ТСЖ &quot;Ватутина, 18-2&quot;" className={styles.logoIcon}
               />
-            </a>
+            </Link>
             <nav className={styles.mainMenu} data-ref="main-menu">
               <ul className={styles.uDFlex} data-ref="main-menu-list">
                 <li className={styles.uFlexShrink0}>
-                  <a href="/" className={selectedNav("/")}>Главная</a>
+                  <Link href="/" className={selectedNav("/")}>Главная</Link>
                 </li>
                 <li className={styles.uFlexShrink0}>
-                  <a href="/news" className={selectedNav("/news")}>Новости</a>
+                  <Link href="/news" className={selectedNav("/news")}>Новости</Link>
                 </li>
                 <li className={styles.uFlexShrink0}>
-                  <a href="/about" className={selectedNav("/about")}>ТСЖ</a>
+                  <Link href="/about" className={selectedNav("/about")}>ТСЖ</Link>
                 </li>
                 <li className={styles.uFlexShrink0}>
-                  <a href="/for-tenants" className={selectedNav("/for-tenants")}>Жителям</a>
+                  <Link href="/for-tenants" className={selectedNav("/for-tenants")}>Жителям</Link>
                 </li>
                 <li className={styles.uFlexShrink0}>
-                  <a href="/contacts" className={selectedNav("/contacts")}>Контакты</a>
+                  <Link href="/contacts" className={selectedNav("/contacts")}>Контакты</Link>
                 </li>
               </ul>
             </nav>
@@ -115,11 +118,11 @@ function Header ({pathName}: HeaderProps ) {
       <div id="mainMenuMobile" className={styles.mainMenuMobile} hidden={true}>
         <nav className={styles.mainMenu}>
           <ul>
-            <li><a href="/" className={selectedNav("/")}>Главная</a></li>
-            <li><a href="/news" className={selectedNav("/news")}>Новости</a></li>
-            <li><a href="/about" className={selectedNav("/about")}>ТСЖ</a></li>
-            <li><a href="/for-tenants" className={selectedNav("/for-tenants")}>Жителям</a></li>
-            <li><a href="/contacts" className={selectedNav("/contacts")}>Контакты</a></li>
+            <li><Link href="/" className={selectedNav("/")}>Главная</Link></li>
+            <li><Link href="/news" className={selectedNav("/news")}>Новости</Link></li>
+            <li><Link href="/about" className={selectedNav("/about")}>ТСЖ</Link></li>
+            <li><Link href="/for-tenants" className={selectedNav("/for-tenants")}>Жителям</Link></li>
+            <li><Link href="/contacts" className={selectedNav("/contacts")}>Контакты</Link></li>
           </ul>
         </nav>
         <div className={styles.headerPhones}>

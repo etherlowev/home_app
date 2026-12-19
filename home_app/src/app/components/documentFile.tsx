@@ -1,34 +1,26 @@
 import styles from "./documentFile.module.css"
-import React, {useEffect, useState} from 'react';
+import { cache } from "react";
+import { stat } from "node:fs/promises";
+import path from "node:path";
 
 interface FileProps {
     documentName: string;
     documentTitle: string
 }
 
-export default function DocumentFile({documentName, documentTitle}:FileProps) {
+const getFileSize = cache(async (documentName: string) => {
+    try {
+        const { size } = await stat(path.join(process.cwd(), "public", "documents", documentName));
+        if (size) return (size / 1024).toFixed(2) + " Кб";
+    } catch {
+        // Keep the document link visible if the file is temporarily unavailable.
+    }
+    return "Размер файла недоступен";
+});
 
+export default async function DocumentFile({documentName, documentTitle}: FileProps) {
     const url = `/documents/${documentName}`;
-
-    const [fileSize, setFileSize] = useState('');
-
-    const checkFileSize = async (url:string) => {
-        try {
-            const response = await fetch(url, { method: 'HEAD' });
-            if (response.ok) {
-                const contentLength = response.headers.get('Content-Length');
-                if (contentLength != null) {
-                    const size: number = Number.parseFloat(contentLength);
-                    setFileSize(size ? `${(size / 1024).toFixed(2)} Кб` : 'Размер файла недоступен');
-                }
-            }
-        }
-        catch (err) {
-            console.error('Error occurred while fetching file size');
-        }
-    };
-
-    useEffect(() => {checkFileSize(url).then()}, []);
+    const fileSize = await getFileSize(documentName);
 
     return (
         <a href={`${url}`} target="_blank" className={`${styles.cDocumentsInner}`}>

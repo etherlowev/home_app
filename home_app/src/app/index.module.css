@@ -8,13 +8,13 @@
 
 .startBlock {
     color: #fff;
-    background-image: url('/img/main-background.jpg');
+    position: relative;
+    isolation: isolate;
 }
 
-.startBlock.startBlockMain {
-    background-repeat: no-repeat;
-    background-position: 50%;
-    background-size: cover;
+.heroImage {
+    object-fit: cover;
+    z-index: -1;
 }
 
 .startBlock.startBlockMain .content {
@@ -449,7 +449,8 @@ body, body > .page {
     display: inline-block;
 }
 
-.featureAppBtn svg {
+.featureAppBtn img {
+    display: inline;
     width: auto;
     height: 36px;
 }
@@ -708,7 +709,7 @@ body, body > .page {
         grid-column-gap: 10px;
     }
 
-    .featureAppBtn svg {
+    .featureAppBtn img {
         height: 34px;
     }
 }
@@ -754,7 +755,7 @@ body, body > .page {
         padding-right: 15px;
     }
 
-    .featureAppBtn svg {
+    .featureAppBtn img {
         height: 36px;
     }
 
